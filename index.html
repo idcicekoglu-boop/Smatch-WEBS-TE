@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMAÇ 🔥 | V8.0 ULTIMATE</title>
+    <style>
+        :root { --main: #ff6600; --gold: #ffd700; --bg: #080808; --card: #121212; --green: #00ff00; }
+        body { 
+            background: #000; color: white; font-family: 'Segoe UI', sans-serif; margin: 0; overflow-x: hidden;
+            background-image: linear-gradient(rgba(0,0,0,0.9), rgba(0,0,0,0.95)), url('https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=2090&auto=format&fit=crop');
+            background-size: cover; background-attachment: fixed;
+        }
+
+        /* NAVBAR */
+        .navbar { background: rgba(0,0,0,0.95); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--main); position: sticky; top: 0; z-index: 1000; }
+        .logo { font-size: 26px; font-weight: 900; color: var(--main); cursor: pointer; text-shadow: 0 0 15px var(--main); }
+
+        /* GRID SİSTEMİ */
+        .main-grid { display: grid; grid-template-columns: 300px 1fr 320px; gap: 20px; padding: 20px; max-width: 1600px; margin: auto; }
+        @media (max-width: 1100px) { .main-grid { grid-template-columns: 1fr; } }
+
+        /* KARTLAR */
+        .card { background: var(--card); border-radius: 15px; padding: 20px; border: 1px solid #222; margin-bottom: 20px; position: relative; }
+        .btn-ui { padding: 12px 18px; border-radius: 8px; border: none; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .input-ui { width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #333; background: #222; color: white; box-sizing: border-box; }
+
+        /* WHATSAPP TARZI ÖZEL CHAT */
+        #privateChatContainer { display: none; background: #0f0f0f; border-radius: 15px; border: 1px solid var(--main); flex-direction: column; margin-bottom: 20px; overflow: hidden; }
+        .chat-header { background: #1a1a1a; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; }
+        #privateMessages { height: 350px; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 10px; }
+        .msg { max-width: 80%; padding: 10px 15px; border-radius: 15px; font-size: 14px; position: relative; }
+        .msg-in { align-self: flex-start; background: #262626; border-bottom-left-radius: 2px; }
+        .msg-out { align-self: flex-end; background: #054740; border-bottom-right-radius: 2px; }
+
+        /* GLOBAL CHAT (SAĞ PANEL) */
+        #globalChat { height: 400px; overflow-y: auto; background: rgba(0,0,0,0.5); border-radius: 10px; padding: 10px; border: 1px solid #333; }
+        .global-msg { margin-bottom: 8px; font-size: 13px; border-bottom: 1px solid #222; padding-bottom: 5px; }
+
+        /* MVP PAKET (FOTOĞRAFTAKİ TASARIM) */
+        .mvp-card { background: #111; border-radius: 20px; padding: 25px; border: 1px solid #222; }
+        .mvp-title { color: var(--gold); font-size: 22px; font-weight: bold; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+        .price-row { margin: 15px 0; }
+        .old-price { text-decoration: line-through; color: #666; font-size: 18px; margin-right: 10px; }
+        .new-price { color: var(--green); font-size: 24px; font-weight: bold; }
+        .mvp-list { list-style: none; padding: 0; margin-bottom: 20px; }
+        .mvp-list li { color: #ccc; font-size: 14px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+        .mvp-list li::before { content: "•"; color: white; }
+
+        /* TEPKİLER VE POST */
+        .post-img { width: 100%; border-radius: 10px; margin-top: 10px; border: 1px solid #333; }
+        .post-actions { display: flex; gap: 15px; margin-top: 15px; border-top: 1px solid #222; padding-top: 10px; }
+        .action-btn { background: none; border: none; color: #888; cursor: pointer; font-size: 13px; display: flex; align-items: center; gap: 5px; }
+        .action-btn:hover { color: var(--main); }
+
+        /* ÜYE LİSTESİ */
+        .member-item { cursor: pointer; padding: 12px; border-radius: 10px; margin-bottom: 5px; background: rgba(255,255,255,0.03); display: flex; justify-content: space-between; align-items: center; transition: 0.3s; }
+        .member-item:hover { background: rgba(255,102,0,0.1); border: 1px solid var(--main); }
+
+        .badge { font-size: 10px; padding: 3px 8px; border-radius: 5px; font-weight: bold; }
+        .badge-admin { background: var(--gold); color: black; }
+        .badge-member { background: var(--main); color: white; }
+
+        .modal-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 5000; display: none; align-items: center; justify-content: center; }
+        #customAlert { display:none; position:fixed; top:80px; left:50%; transform:translateX(-50%); background:var(--main); color:white; padding:12px 30px; border-radius:50px; z-index:9999; }
+    </style>
+</head>
+<body>
+
+    <div id="customAlert"></div>
+
+    <nav class="navbar">
+        <div class="logo" onclick="location.reload()">SMAÇ 🔥</div>
+        <div id="authZone">
+            <button class="btn-ui" style="background:transparent; color:white; border:1px solid #444;" onclick="openM('loginM')">Giriş</button>
+            <button class="btn-ui" style="background:var(--main); color:white;" onclick="openM('regM')">Kaydol</button>
+        </div>
+        <div id="userZone" style="display:none; align-items:center; gap:10px;">
+            <span id="uBadge" class="badge"></span>
+            <span id="uName" style="color:var(--main); font-weight:bold;"></span>
+            <button class="btn-ui" style="background:red; color:white; padding:5px 10px;" onclick="location.reload()">Çıkış</button>
+        </div>
+    </nav>
+
+    <div class="main-grid">
+        <div class="side">
+            <div class="card">
+                <h4 style="margin:0 0 15px 0; color:var(--main);">MESAJLAR</h4>
+                <div id="memberList"></div>
+            </div>
+        </div>
+
+        <div class="feed">
+            <div id="privateChatContainer">
+                <div class="chat-header">
+                    <span id="chatWith" style="font-weight:bold; color:var(--main);">Sohbet Seçilmedi</span>
+                    <button onclick="closePrivateChat()" style="background:none; border:none; color:white; cursor:pointer;">✕</button>
+                </div>
+                <div id="privateMessages"></div>
+                <div style="padding:15px; background:#1a1a1a; display:flex; gap:10px;">
+                    <input type="text" id="privateInput" class="input-ui" style="margin:0;" placeholder="Mesaj yaz...">
+                    <button class="btn-ui" style="background:var(--main); color:white;" onclick="sendPrivateMsg()">GÖNDER</button>
+                </div>
+            </div>
+
+            <div class="card" style="border: 1px solid var(--main);">
+                <h4 style="margin:0 0 10px 0;">YENİ SMAÇ BAS 📸</h4>
+                <input type="text" id="postImg" class="input-ui" placeholder="Fotoğraf URL">
+                <input type="text" id="postDesc" class="input-ui" placeholder="Bir şeyler yaz...">
+                <button class="btn-ui" style="background:var(--main); color:white; width:100%;" onclick="handleUpload()">PAYLAŞ</button>
+            </div>
+            <div id="feedArea"></div>
+        </div>
+
+        <div class="side">
+            <div class="mvp-card">
+                <div class="mvp-title">MVP PAKET ✨</div>
+                <div class="price-row">
+                    <span class="old-price">25.00 TRY</span>
+                    <span class="new-price">0.00 TRY</span>
+                </div>
+                <ul class="mvp-list">
+                    <li>Sınırsız Mesajlaşma</li>
+                    <li>Fotoğraf Paylaşımı</li>
+                    <li>Özel Admin & Üye Rozeti</li>
+                </ul>
+                <button class="btn-ui" style="width:100%; background:var(--gold); color:black;" onclick="buyMVP()">SATIN AL</button>
+            </div>
+
+            <div class="card" style="margin-top:20px;">
+                <h4 style="margin:0 0 10px 0;">GLOBAL CHAT 💬</h4>
+                <div id="globalChat"></div>
+                <input type="text" id="globalInput" class="input-ui" placeholder="Herkesle konuş..." onkeydown="if(event.key==='Enter') sendGlobalMsg()">
+            </div>
+        </div>
+    </div>
+
+    <div id="loginM" class="modal-bg">
+        <div class="modal-content">
+            <h2>Giriş Yap</h2>
+            <input type="text" id="lUser" class="input-ui" placeholder="Kullanıcı Adı">
+            <input type="password" id="lPass" class="input-ui" placeholder="Şifre">
+            <button class="btn-ui" style="width:100%; background:var(--main); color:white;" onclick="login()">GİRİŞ</button>
+            <p onclick="closeM('loginM')" style="cursor:pointer; color:gray; margin-top:15px;">Kapat</p>
+        </div>
+    </div>
+
+    <div id="regM" class="modal-bg">
+        <div class="modal-content">
+            <h2>Kaydol</h2>
+            <input type="text" id="rUser" class="input-ui" placeholder="Kullanıcı Adı">
+            <input type="password" id="rPass" class="input-ui" placeholder="Şifre">
+            <button class="btn-ui" style="width:100%; background:var(--main); color:white;" onclick="register()">KAYIT OL</button>
+            <p onclick="closeM('regM')" style="cursor:pointer; color:gray; margin-top:15px;">Kapat</p>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, getDocs, where, doc, updateDoc, increment } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBDfg5un3ceiW7uYryBvOhdQEeNvXbrqHc",
+            authDomain: "smatch-bfb63.firebaseapp.com",
+            projectId: "smatch-bfb63",
+            storageBucket: "smatch-bfb63.firebasestorage.app",
+            messagingSenderId: "251971944832",
+            appId: "1:251971944832:web:9d30fa5600af2e7b384165"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        let currentUser = null; 
+        let userRole = "Kullanıcı";
+        let activePrivateChat = null;
+
+        window.openM = (id) => document.getElementById(id).style.display = 'flex';
+        window.closeM = (id) => document.getElementById(id).style.display = 'none';
+        window.alertMe = (msg) => {
+            const a = document.getElementById('customAlert');
+            a.innerText = msg; a.style.display = 'block';
+            setTimeout(() => a.style.display = 'none', 3000);
+        };
+
+        const checkAuth = () => {
+            if(!currentUser) { alertMe("Önce giriş yapmalısın!"); return false; }
+            if(userRole === "Kullanıcı") { alertMe("MVP paketi almalısın!"); return false; }
+            return true;
+        };
+
+        window.login = async () => {
+            const u = document.getElementById('lUser').value.trim();
+            const p = document.getElementById('lPass').value.trim();
+            if(u === "admin" && p === "dc23042012") { setSession("DENİZ", "Kurucu"); return; }
+            const q = query(collection(db, "users"), where("username", "==", u), where("password", "==", p));
+            const snap = await getDocs(q);
+            if(!snap.empty) setSession(u, snap.docs[0].data().role);
+            else alertMe("Hatalı Giriş!");
+        };
+
+        window.register = async () => {
+            const u = document.getElementById('rUser').value.trim();
+            const p = document.getElementById('rPass').value.trim();
+            if(!u || !p) return;
+            await addDoc(collection(db, "users"), { username: u, password: p, role: "Kullanıcı", time: serverTimestamp() });
+            alertMe("Başarılı! Giriş yap."); closeM('regM'); openM('loginM');
+        };
+
+        function setSession(name, role) {
+            currentUser = name; userRole = role;
+            document.getElementById('authZone').style.display = 'none';
+            document.getElementById('userZone').style.display = 'flex';
+            document.getElementById('uName').innerText = name;
+            const b = document.getElementById('uBadge');
+            b.innerText = role; b.className = "badge " + (role === "Kurucu" ? "badge-admin" : "badge-member");
+            closeM('loginM');
+        }
+
+        window.buyMVP = async () => {
+            if(!currentUser) return alertMe("Giriş yap!");
+            const a = prompt("Basketbol kaç periyottur?");
+            if(a === "4") {
+                const q = query(collection(db, "users"), where("username", "==", currentUser));
+                const snap = await getDocs(q);
+                if(!snap.empty) {
+                    await updateDoc(doc(db, "users", snap.docs[0].id), { role: "Üye" });
+                    userRole = "Üye"; setSession(currentUser, "Üye");
+                    alertMe("Üyelik Aktif!");
+                }
+            }
+        };
+
+        // ÖZEL CHAT SİSTEMİ
+        window.startPrivateChat = (targetName) => {
+            if(!checkAuth()) return;
+            if(targetName === currentUser) return;
+            activePrivateChat = targetName;
+            document.getElementById('privateChatContainer').style.display = 'flex';
+            document.getElementById('chatWith').innerText = targetName;
+            loadPrivateMessages();
+        };
+
+        window.closePrivateChat = () => {
+            document.getElementById('privateChatContainer').style.display = 'none';
+            activePrivateChat = null;
+        };
+
+        window.sendPrivateMsg = async () => {
+            const val = document.getElementById('privateInput').value.trim();
+            if(!val || !activePrivateChat) return;
+            await addDoc(collection(db, "privates"), {
+                from: currentUser, to: activePrivateChat, msg: val, time: serverTimestamp()
+            });
+            document.getElementById('privateInput').value = "";
+        };
+
+        const loadPrivateMessages = () => {
+            onSnapshot(query(collection(db, "privates"), orderBy("time", "asc")), (sn) => {
+                if(!activePrivateChat) return;
+                const box = document.getElementById('privateMessages');
+                box.innerHTML = "";
+                sn.forEach(d => {
+                    const m = d.data();
+                    if((m.from === currentUser && m.to === activePrivateChat) || (m.from === activePrivateChat && m.to === currentUser)) {
+                        const type = m.from === currentUser ? 'msg-out' : 'msg-in';
+                        box.innerHTML += `<div class="msg ${type}">${m.msg}</div>`;
+                    }
+                });
+                box.scrollTop = box.scrollHeight;
+            });
+        };
+
+        // GLOBAL CHAT
+        window.sendGlobalMsg = async () => {
+            if(!checkAuth()) return;
+            const val = document.getElementById('globalInput').value.trim();
+            if(!val) return;
+            await addDoc(collection(db, "global"), { user: currentUser, msg: val, time: serverTimestamp() });
+            document.getElementById('globalInput').value = "";
+        };
+
+        onSnapshot(query(collection(db, "global"), orderBy("time", "asc")), (sn) => {
+            const b = document.getElementById('globalChat'); b.innerHTML = "";
+            sn.forEach(d => {
+                const m = d.data();
+                b.innerHTML += `<div class="global-msg"><b>${m.user}:</b> ${m.msg}</div>`;
+            });
+            b.scrollTop = b.scrollHeight;
+        });
+
+        // POSTLAR VE TEPKİLER
+        window.handleUpload = async () => {
+            if(!checkAuth()) return;
+            const img = document.getElementById('postImg').value.trim();
+            const desc = document.getElementById('postDesc').value.trim();
+            if(!img) return;
+            await addDoc(collection(db, "posts"), { author: currentUser, img, desc, likes: 0, time: serverTimestamp() });
+            document.getElementById('postImg').value = ""; document.getElementById('postDesc').value = "";
+        };
+
+        window.likePost = async (id) => {
+            if(!checkAuth()) return;
+            await updateDoc(doc(db, "posts", id), { likes: increment(1) });
+        };
+
+        onSnapshot(query(collection(db, "posts"), orderBy("time", "desc")), (sn) => {
+            const area = document.getElementById('feedArea'); area.innerHTML = "";
+            sn.forEach(d => {
+                const p = d.data();
+                area.innerHTML += `
+                    <div class="card">
+                        <b>${p.author}</b>
+                        <img src="${p.img}" class="post-img">
+                        <p>${p.desc}</p>
+                        <div class="post-actions">
+                            <button class="action-btn" onclick="likePost('${d.id}')">❤️ ${p.likes || 0} Beğen</button>
+                            <button class="action-btn">💬 Yorum Yap</button>
+                        </div>
+                    </div>`;
+            });
+        });
+
+        // ÜYE LİSTESİ
+        onSnapshot(query(collection(db, "users"), orderBy("time", "desc")), (sn) => {
+            const l = document.getElementById('memberList'); l.innerHTML = "";
+            sn.forEach(d => {
+                const u = d.data();
+                l.innerHTML += `
+                    <div class="member-item" onclick="startPrivateChat('${u.username}')">
+                        <span>${u.username}</span>
+                        <span class="badge ${u.role==='Kurucu'?'badge-admin':'badge-member'}">${u.role}</span>
+                    </div>`;
+            });
+        });
+
+    </script>
+</body>
+</html>
